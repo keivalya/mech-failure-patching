@@ -1,0 +1,22 @@
+run_name: openvla_libero_spatial
+output_dir: runs/baselines
+openvla:
+  checkpoint: openvla/openvla-7b
+  unnorm_key: libero_spatial
+  device: cuda
+  dtype: bfloat16
+  load_in_8bit: false
+libero:
+  suite_name: libero_spatial
+  num_tasks: 10
+  episodes_per_task: 5
+  max_steps: 250
+  num_steps_wait: 10
+  camera_height: 256
+  camera_width: 256
+  seed: 7
+metrics:
+  drop_z_threshold: 0.02
+  drop_min_delta: 0.05
+  collision_use_sim_contacts: true
+  max_failure_videos: 5

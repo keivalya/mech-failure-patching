@@ -1,0 +1,15 @@
+run_name: openvla_libero
+seed: 123
+steps: 50
+fps: 10
+output_dir: runs
+model:
+  name: openvla
+  seed: 123
+  use_mock_if_missing: true
+env:
+  name: libero
+  task: "pick_and_place_mock"
+  seed: 123
+  image_size: 64
+  use_mock_if_missing: true

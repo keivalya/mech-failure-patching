@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mechpatch"
+version = "0.1.0"
+description = "Mechanistic failure analysis and safety patching for VLA models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Keivalya Pandya"}]
+
+dependencies = [
+  "numpy>=1.23",
+  "pyyaml>=6.0",
+  "imageio>=2.34",
+  "imageio-ffmpeg>=0.5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.4",
+]
+openvla = [
+  "torch>=2.2",
+  "transformers>=4.40.1",
+  "accelerate>=0.29",
+  "pillow>=10.0",
+]
+libero = [
+  "libero>=0.0.1",
+  "robosuite>=1.4",
+  "mujoco>=2.3.7",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
